@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1> {{ transaction.description }}</h1>
+<p>Amount: {{ transaction.amount }}</p>
+<p>Date: {{ transaction.date }}</p>
+<p>Category: {{ transaction.category }}</p>
+<p>Private note: {{ transaction.note }}</p>
+<p>Owner: {{ transaction.owner.username }}</p>
+<div class="actions"> 
+  <a href="{% url 'transaction_edit' transaction.pk %}">Edit</a>
+  <form method="post" action="{% url 'transaction_delete' transaction.pk %}">
+    {% csrf_token %}<button class="danger">Delete</button>
+  </form>
+</div>
+
+{% endblock %}

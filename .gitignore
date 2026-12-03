@@ -1,0 +1,3 @@
+__pycache__/
+*.__pycache__db.sqlite3
+securitty.log

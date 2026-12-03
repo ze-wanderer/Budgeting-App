@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Admin overview</h1>
+<table>
+    <tr><th>User</th><th>Staff</th><th>Transactions</th><th>Total</th></tr>
+    {% for u in users %}
+    <tr>
+        <td>{{u.username}}</td>
+        <td>{{u.is_staff}}</td>
+        <td>{{u.n}}</td>
+        <td>{{u.total|default:0}}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+{% endblock %}
+

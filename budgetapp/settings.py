@@ -128,18 +128,44 @@ MAILERS = {
     },
 }
 
-#Login
 LOGIN_URL = "/login/"
 LOGIN_REDIRECT_URL = "/"
 
-#FLAW A02 - Cryptographic Failures
-#New passwords get hashed with the first hasher in the list MD5
-#MD5 is fast but it is outdated so it can be cracked quite easily on a normal CPU
-
+"""
+ FLAW 2: passwords are hashed with MD5. It is fast, so if the database leaks
+ the passwords can be cracked quickly.
+"""
 PASSWORD_HASHERS = [
     "django.contrib.auth.hashers.MD5PasswordHasher",
 ]
-#FIX A02: we use a stronger and slower hasher
-#PASSWORD_HASHERS = [
-#    "django.contrib.auth.hashers.PBKDF2PasswordHasher",
-#]
+
+"""
+ FIX 2: replace the list above with this. MD5 stays second so existing users can still
+ log in, and Django re-hashes their password with PBKDF2 when they do.
+ PASSWORD_HASHERS = [
+     "django.contrib.auth.hashers.PBKDF2PasswordHasher",
+     "django.contrib.auth.hashers.MD5PasswordHasher",
+ ]
+
+ FLAW 5: no logging is configured, so nothing is written to disk.
+ FIX 5: uncomment this (and the fix in audit() in views.py)
+ 
+LOGGING = {
+     "version": 1,
+     "disable_existing_loggers": False,
+     "formatters": {
+         "standard": {"format": "{asctime} {levelname} {message}", "style": "{"},
+     },
+     "handlers": {
+         "security_file": {
+             "class": "logging.FileHandler",
+             "filename": BASE_DIR / "security.log",
+             "formatter": "standard",
+         },
+     },
+     "loggers": {
+         "security": {"handlers": ["security_file"], "level": "INFO", "propagate": False},
+     },
+}
+
+"""
