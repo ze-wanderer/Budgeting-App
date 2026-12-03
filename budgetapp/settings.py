@@ -131,23 +131,20 @@ MAILERS = {
 LOGIN_URL = "/login/"
 LOGIN_REDIRECT_URL = "/"
 
-"""
- FLAW 2: passwords are hashed with MD5. It is fast, so if the database leaks
- the passwords can be cracked quickly.
-"""
+# FLAW 2: passwords are hashed with MD5. It is fast, so if the database leaks the passwords can be cracked quickly.
+
 PASSWORD_HASHERS = [
     "django.contrib.auth.hashers.MD5PasswordHasher",
 ]
 
 """
- FIX 2: replace the list above with this. MD5 stays second so existing users can still
- log in, and Django re-hashes their password with PBKDF2 when they do.
+ FIX 2: replace the list above with this. MD5 stays second so existing users can still log in, and Django re-hashes their password with PBKDF2 when they do.
  PASSWORD_HASHERS = [
      "django.contrib.auth.hashers.PBKDF2PasswordHasher",
      "django.contrib.auth.hashers.MD5PasswordHasher",
  ]
 
- FLAW 5: no logging is configured, so nothing is written to disk.
+ FLAW 5: no logging is configured, so nothing is recorded.
  FIX 5: uncomment this (and the fix in audit() in views.py)
  
 LOGGING = {

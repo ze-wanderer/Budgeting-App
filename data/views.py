@@ -16,8 +16,7 @@ from .models import Transaction
 security_log = logging.getLogger("security")
 
 def audit(message, *args):
-    # FLAW 5: security events (logins, blocked access, deletes) are thrown away,
-    # so an attack leaves no trace anywhere.
+    # FLAW 5: security events (logins, blocked access, deletes) are thrown away, so an attack leaves no trace anywhere.
     pass
 
     # FIX 5: delete "pass", uncomment the line below and LOGGING in settings.py
@@ -119,9 +118,7 @@ def load_transaction(request, pk):
 def transaction_list(request):
     q = request.GET.get("q", "")
     if q:
-        # FLAW 3: the search text is pasted straight into the SQL string. A search like
-        #   x' UNION SELECT id, username, password, date_joined, email FROM auth_user --
-        # makes the page list every user with their password hash.
+        # FLAW 3: the search text is pasted straight into the SQL string. A search like x' UNION SELECT id, username, password, date_joined, email FROM auth_user -- makes the page list every user with their password hash.
         sql = (
             "SELECT id, description, amount, date, category FROM data_transaction "
             "WHERE owner_id = " + str(request.user.id) +
